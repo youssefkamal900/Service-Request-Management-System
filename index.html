@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات الشبكات المتكاملة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> الاسم</label>
+                    <input type="text" id="loginName" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> رقم الهاتف</label>
+                    <input type="tel" id="loginPhone" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> كلمة السر</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock-open"></i> تأكيد كلمة السر</label>
+                    <input type="password" id="loginConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-arrow-left"></i> دخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <header>
+            <div class="header-content">
+                <h1><i class="fas fa-network-wired"></i> خدمات الشبكات المتكاملة</h1>
+                <div class="user-info">
+                    <span id="userName"></span>
+                    <span id="userPointsDisplay" style="background: #28a745; color: white; padding: 5px 12px; border-radius: 20px; font-weight: bold;">
+                        النقاط: <span id="userPoints">0</span>
+                    </span>
+                    <button onclick="logout()" class="btn-logout" title="تسجيل الخروج">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul>
+                <li onclick="showSection('services')"><i class="fas fa-cogs"></i> الخدمات</li>
+                <li onclick="showSection('bookings')"><i class="fas fa-calendar"></i> الحجوزات</li>
+                <li onclick="showSection('orders')"><i class="fas fa-list"></i> الطلبات السابقة</li>
+                <li onclick="showSection('reviews')"><i class="fas fa-star"></i> التقييمات</li>
+                <li onclick="showSection('loyalty')"><i class="fas fa-gift"></i> نظام الولاء</li>
+                <li onclick="showSection('offers')"><i class="fas fa-tags"></i> العروض الخاصة</li>
+            </ul>
+        </nav>
+
+        <main id="mainContent">
+            <!-- Services Section -->
+            <section id="services" class="section active">
+                <h2><i class="fas fa-tools"></i> اختر الخدمة المطلوبة</h2>
+                <div class="services-grid">
+                    <div class="service-card" data-service="شبكات الفروع">
+                        <i class="fas fa-building"></i>
+                        <h3>شبكات الفروع</h3>
+                        <p>ربط فروع الشركات (بنوك، محلات، إلخ)</p>
+                    </div>
+                    <div class="service-card" data-service="مواقع العمل">
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>مواقع العمل</h3>
+                        <p>تصميم شبكات مواقع العمل</p>
+                    </div>
+                    <div class="service-card" data-service="أخرى">
+                        <i class="fas fa-plus"></i>
+                        <h3>خدمات أخرى</h3>
+                        <p>اطلب خدمة مخصصة</p>
+                    </div>
+                </div>
+                
+                <!-- Service Details -->
+                <div id="serviceDetails" class="service-details hidden">
+                    <h3 id="selectedServiceTitle"></h3>
+                    <div class="service-types"></div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> رقم الهاتف للتواصل</label>
+                        <input type="tel" id="contactPhone" placeholder="05xxxxxxxx" required>
+                    </div>
+                    <button onclick="submitRequest()" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> إرسال الطلب
+                    </button>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="section hidden">
+                <h2><i class="fas fa-calendar-alt"></i> نظام الحجز والمواعيد</h2>
+                <div class="calendar">
+                    <!-- Calendar will be generated by JS -->
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="section hidden">
+                <h2><i class="fas fa-clipboard-list"></i> لوحة الطلبات السابقة</h2>
+                <div id="ordersList" class="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="section hidden">
+                <h2><i class="fas fa-star"></i> التقييم والريفيو</h2>
+                <div class="reviews-container">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Loyalty Section -->
+            <section id="loyalty" class="section hidden">
+                <h2><i class="fas fa-medal"></i> نظام الولاء والنقاط</h2>
+                <div class="loyalty-info">
+                    <div class="points-display" style="text-align: center; padding: 3rem;">
+                        <i class="fas fa-coins" style="font-size: 4rem; color: gold; margin-bottom: 1rem;"></i>
+                        <h2 style="color: white; margin-bottom: 1rem;">نقاطك الحالية</h2>
+                        <div style="font-size: 4rem; font-weight: bold; color: #ffd700; margin-bottom: 2rem;">
+                            <span id="loyaltyPoints">0</span> نقطة
+                        </div>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem;">
+                            10 نقاط = طلب خدمة | 50 نقطة = خصم 20%
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Offers Section -->
+            <section id="offers" class="section hidden">
+                <h2><i class="fas fa-gifts"></i> عروض خاصة مخصصة (ذكاء اصطناعي)</h2>
+                <div id="personalizedOffers" class="offers-grid">
+                    <!-- AI suggestions will appear here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
